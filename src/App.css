@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@tailwind utilities;
+
+/* Definimos clases estándar para las fuentes para no repetir la url larga */
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: #F5E6D3; /* Tu color Nude de fondo base */
+  color: #1B263B; /* Tu color Azul Oscuro para texto base */
+}
+
+/* Clases de utilidad para tus fuentes específicas */
+.font-serif-display {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-handwritten {
+  font-family: 'Dancing Script', cursive;
+}
