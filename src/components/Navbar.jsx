@@ -1,44 +1,50 @@
 import React, { useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom'; // Importamos Link
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
 
+  // Actualizamos los enlaces para que apunten a las rutas
   const links = [
-    { name: 'Servicios', href: '#servicios' },
-    { name: 'Sobre Mí', href: '#sobre-mi' },
-    { name: 'Recursos', href: '#recursos' },
+    { name: 'Inicio', path: '/' },
+    { name: 'Servicios', path: '/servicios' },
+    { name: 'Mentorías', path: '/mentorias' },
+    { name: 'Recursos', path: '/recursos' },
+    { name: 'Sobre Mí', path: '/sobre-mi' },
+    { name: 'Contacto', path: '/contacto' },
   ];
 
   return (
-    // Fondo "Casi Blanco" con transparencia y blur
     <nav className="fixed w-full z-50 bg-[#FFF1E6]/90 backdrop-blur-md shadow-sm transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-24">
           
-          {/* Logo */}
-          <div className="shrink-0 flex items-center gap-2">
-            {/* Un pequeño toque "casero": un círculo durazno */}
+          {/* Logo con Link al inicio */}
+          <Link to="/" className="shrink-0 flex items-center gap-2">
             <div className="w-3 h-3 rounded-full bg-[#F4A261]"></div>
             <h1 className="font-serif-display text-2xl text-[#1B263B] font-bold tracking-wider cursor-pointer">
-              Darlis Franco Agency
+              TU AGENCIA
             </h1>
-          </div>
+          </Link>
 
           {/* Menú Desktop */}
           <div className="hidden md:flex space-x-8 items-center">
             {links.map((link) => (
-              <a 
+              <Link 
                 key={link.name} 
-                href={link.href} 
+                to={link.path} 
                 className="text-[#1B263B] hover:text-[#F4A261] transition-colors font-medium text-sm tracking-wide uppercase"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
             
-            {/* Botón CTA */}
-            <button className="border border-[#1B263B] text-[#1B263B] px-6 py-2 rounded-full hover:bg-[#1B263B] hover:text-[#FFF1E6] transition-all duration-300 font-medium text-sm">
+            <button 
+              onClick={() => navigate('/mentorias')}
+              className="border border-[#1B263B] text-[#1B263B] px-6 py-2 rounded-full hover:bg-[#1B263B] hover:text-[#FFF1E6] transition-all duration-300 font-medium text-sm"
+            >
               Agendar Mentoría
             </button>
           </div>
@@ -52,23 +58,20 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* Menú Móvil Desplegable */}
+      {/* Menú Móvil */}
       {isOpen && (
         <div className="md:hidden bg-[#FFF1E6] absolute w-full shadow-lg border-t border-[#FBC4AB]">
           <div className="px-4 pt-4 pb-6 space-y-2 flex flex-col items-center">
             {links.map((link) => (
-              <a
+              <Link
                 key={link.name}
-                href={link.href}
+                to={link.path}
                 className="block px-3 py-2 text-[#1B263B] text-lg font-medium hover:text-[#F4A261]"
                 onClick={() => setIsOpen(false)}
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
-            <button className="mt-4 w-full bg-[#1B263B] text-[#FFF1E6] py-3 rounded-lg font-bold shadow-md">
-              Agendar Mentoría
-            </button>
           </div>
         </div>
       )}
